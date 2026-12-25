@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# 專案產出（資料、模型權重、日誌與敏感憑證不進版控）
+data/backups/
+data/train_snapshots/
+data/minute_snapshots/
+data/mock_report_outputs/
+data/*.db
+!data/crux_pulse.db
+data/*.db-wal
+data/*.db-shm
+data/*.jpg
+!data/roi_preview.jpg
+data/*.png
+models/
+logs/*.log
+configs/cookies.txt
+*.pptx
+
+# 不公開的輔助腳本與鎖定暫存檔
+build_ppt.py
+.~lock.*
+
+# 作業系統與編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

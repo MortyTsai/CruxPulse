@@ -1,0 +1,139 @@
+project:
+  name: CruxPulse - Taitung Duoliang Station
+  site_id: duoliang_station
+  timezone: Asia/Taipei
+stream:
+  youtube_url: https://www.youtube.com/watch?v=UCG1aXVO8H8
+  yt_dlp_format: best[height<=1080][protocol^=http]/best[height<=1080]/best/worst
+  cookies_file: configs/cookies.txt
+  target_fps: 2.0
+  reconnect_delay_sec: 10
+  max_consecutive_failures: 15
+  url_refresh_hours: 4.5
+schedule:
+  enabled: true
+  start_time: 07:45
+  end_time: '17:15'
+  poll_interval_sec: 30
+location:
+  latitude: 22.5071
+  longitude: 120.9616
+  weather_poll_minutes: 15
+detector:
+  cuda_model_path: models/yolo26l.pt
+  openvino_model_path: models/yolo26n_openvino_model
+  device_preference: auto
+  imgsz: 1088
+  conf_threshold: 0.20
+  min_train_conf: 0.45
+  train_maintain_conf: 0.25
+  train_motion_min_diff: 3.0
+  iou_threshold: 0.45
+  person_class_id: 0
+  train_class_ids:
+  - 5
+  - 6
+  - 7
+analyzer:
+  train_confirm_sec: 0.4
+  train_pending_max_misses: 2
+  train_pending_max_gap_sec: 1.8
+  train_clear_sec: 8.0
+  metrics_flush_sec: 60
+  heatmap_flush_minutes: 15
+  heatmap_grid_cols: 20
+  heatmap_grid_rows: 20
+rois:
+  rail_roi:
+  - - 0.8008
+    - 0.2653
+  - - 0.8313
+    - 0.2292
+  - - 0.9367
+    - 0.25
+  - - 0.9812
+    - 0.325
+  - - 0.9547
+    - 0.3944
+  - - 0.9078
+    - 0.4236
+  - - 0.8492
+    - 0.5222
+  - - 0.6625
+    - 0.7222
+  - - 0.5016
+    - 0.9028
+  - - 0.4102
+    - 0.9986
+  - - 0.225
+    - 0.9917
+  - - 0.2313
+    - 0.8403
+  - - 0.5578
+    - 0.5694
+  - - 0.7094
+    - 0.4681
+  - - 0.8133
+    - 0.4028
+  - - 0.8945
+    - 0.3375
+  - - 0.9
+    - 0.3069
+  - - 0.8016
+    - 0.2736
+  platform_roi:
+  - - 0.4148
+    - 0.9986
+  - - 0.7453
+    - 0.6375
+  - - 0.8617
+    - 0.5319
+  - - 0.8594
+    - 0.5139
+  - - 0.9094
+    - 0.4236
+  - - 0.9547
+    - 0.3958
+  - - 0.9992
+    - 0.3917
+  - - 0.9945
+    - 0.9889
+  - - 0.943
+    - 0.9958
+  - - 0.4156
+    - 0.9986
+  rail_edge_roi:
+  - - 0.4195
+    - 0.9944
+  - - 0.7516
+    - 0.6319
+  - - 0.8609
+    - 0.5278
+  - - 0.9086
+    - 0.4236
+  - - 0.9484
+    - 0.4042
+  - - 0.9617
+    - 0.4236
+  - - 0.9539
+    - 0.4903
+  - - 0.9211
+    - 0.5375
+  - - 0.8516
+    - 0.6556
+  - - 0.7906
+    - 0.725
+  - - 0.6211
+    - 0.9958
+  - - 0.4195
+    - 0.9972
+storage:
+  db_path: data/crux_pulse.db
+  roi_preview_path: data/roi_preview.jpg
+  log_file: logs/crux_pulse.log
+snapshots:
+  enabled: true
+  output_dir: data/train_snapshots
+  jpeg_quality: 85
+  retention_days: 0
+  max_total_mb: 0
